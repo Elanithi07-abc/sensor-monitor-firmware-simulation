@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"24 samples: 13 ALARM (ids [3, 4, 7, 8, 9, 12, 14, 15, 18, 19, 21, 23, 24]), 11 NORMAL, 0 INVALID","24 samples: 13 ALARM (ids [3, 4, 7, 8, 9, 12, 14, 15, 18, 19, 21, 23, 24]), 11 NORMAL, 0 INVALID",PASS,"output/simulated-output.csv, output/transitions.csv"
+T02,Missing or empty input,"Empty file -> 0 samples, no crash; empty value -> INVALID (missing field: value)","Empty file -> 0 samples, no crash; empty value -> INVALID (missing field: value)",PASS,tests/run_validation.py T02 block
+T03,Constraint violation,"5 INVALID, 1 NORMAL; reasons: non-numeric value/threshold; threshold must be > 0; unknown sensor: pressure; unknown status: weird; duplicate sample_id","5 INVALID, 1 NORMAL; reasons: non-numeric value/threshold; threshold must be > 0; unknown sensor: pressure; unknown status: weird; duplicate sample_id",PASS,tests/run_validation.py T03 block
+T04,Boundary: value equals threshold (extra),"E1 NORMAL, E2 ALARM","E1 NORMAL, E2 ALARM",PASS,tests/run_validation.py T04 block
+T05,JSON mock input matches CSV (extra),"24 samples: 13 ALARM, 11 NORMAL","24 samples: 13 ALARM, 11 NORMAL",PASS,data/mock-input.json
