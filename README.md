@@ -2,26 +2,26 @@
 
 All data is **synthetic practice data** (from the supplied `practice-data.csv`). No real systems, credentials or personal data are used.
 
-## Contents
-| Path | Purpose |
+## Contents (all files are in the repository root)
+| File | Purpose |
 |---|---|
 | `simulator.py` | Simulator code (Python 3 standard library only) |
-| `data/practice-data.csv` | Supplied input (24 samples) |
-| `data/mock-input.json` | Supplied mock input (same 24 samples, JSON) |
-| `data/data-dictionary.csv` | Field meanings |
-| `tests/run_validation.py` | Runs validation cases, writes evidence |
-| `output/simulated-output.csv` | Per-sample result (original fields + `state`, `reason`) |
-| `output/transitions.csv` | Per-sensor state-change log |
-| `output/validation-results.csv` | Completed validation template (T01–T03 + 2 extra) |
+| `practice-data.csv` | Supplied input (24 samples) |
+| `mock-input.json` | Supplied mock input (same 24 samples, JSON) |
+| `data-dictionary.csv` | Field meanings |
+| `run_validation.py` | Runs validation cases, writes evidence |
+| `simulated-output.csv` | Per-sample result (original fields + `state`, `reason`) |
+| `transitions.csv` | Per-sensor state-change log |
+| `validation-results.csv` | Completed validation template (T01-T03 + 2 extra) |
 
-## Workflow (original → output)
-`data/practice-data.csv` → `simulator.py` (read each sample, validate, apply threshold logic, track per-sensor state) → `output/simulated-output.csv` + `output/transitions.csv` → `tests/run_validation.py` → `output/validation-results.csv`.
+## Workflow (original -> output)
+`practice-data.csv` -> `simulator.py` (read each sample, validate, apply threshold logic, track per-sensor state) -> `simulated-output.csv` + `transitions.csv` -> `run_validation.py` -> `validation-results.csv`.
 
 ## Setup & run
-Requires Python 3.8+, no packages.
+Requires Python 3.8+, no packages. Run from the repository folder:
 ```
-python3 simulator.py data/practice-data.csv
-python3 tests/run_validation.py
+python3 simulator.py practice-data.csv
+python3 run_validation.py
 ```
 Expected: `SUMMARY {"total": 24, "NORMAL": 11, "ALARM": 13, "INVALID": 0}` and all validation rows PASS.
 

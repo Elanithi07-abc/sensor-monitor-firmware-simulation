@@ -8,7 +8,7 @@ Each sample is one simulated sensor "read". Threshold state logic:
 The simulator also tracks a per-sensor state machine and logs transitions
 (e.g. voltage NORMAL -> ALARM), like firmware reporting state changes.
 
-Usage: python3 simulator.py INPUT(.csv|.json) [-o output.csv] [-t transitions.csv]
+Usage: python3 simulator.py practice-data.csv
 """
 import argparse, csv, json, sys
 from datetime import datetime
@@ -92,8 +92,8 @@ def write_csv(path, rows, cols):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("input")
-    ap.add_argument("-o", "--output", default="output/simulated-output.csv")
-    ap.add_argument("-t", "--transitions", default="output/transitions.csv")
+    ap.add_argument("-o", "--output", default="simulated-output.csv")
+    ap.add_argument("-t", "--transitions", default="transitions.csv")
     a = ap.parse_args(argv)
     results, trans, summary = simulate(load(a.input))
     write_csv(a.output, results, FIELDS + ["state", "reason"])
